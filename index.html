@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Boletera Foro Lenin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#0a0807; --panel:#14100d; --panel2:#1c1713; --line:#352c22; --line2:#54483a;
+  --fg:#f3ece0; --muted:#b9ad98; --gold:#d4b685; --coral:#ff8a6b; --danger:#e0553f;
+  --blue:#6fb0e6; --cell:32px;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 var(--sans);
+  padding-block:calc(32px + env(safe-area-inset-top,0px)) calc(64px + env(safe-area-inset-bottom,0px));
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+[hidden]{display:none!important}
+.eyebrow{margin:0;font-size:11px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+h1{margin:10px 0 0;font:300 clamp(48px,8vw,80px)/1 var(--serif);letter-spacing:-.01em}
+.sub{margin:10px 0 0;color:var(--muted);font-size:15px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.me{display:flex;align-items:center;gap:12px;color:var(--muted)}
+.me b{color:var(--fg);font-weight:500}
+.stats{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:26px}
+.stat b{display:block;font:300 44px/1 var(--serif);font-variant-numeric:tabular-nums}
+.stat b i{font-style:normal;color:var(--muted);font-size:26px}
+.stat span{display:block;margin-top:6px;font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.banner{margin:20px 0 0;padding:12px 16px;border:1px solid #6b2c22;background:#2a130f;color:#ffb4a3;border-radius:8px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:30px 0 26px}
+.tab{min-height:46px;padding:0 20px;background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);font:500 14px var(--sans);cursor:pointer;margin-bottom:-1px}
+.tab[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--coral)}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
+.panel{display:flex;flex-direction:column;gap:26px;min-width:0}
+.label{margin:0 0 10px;font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.holders{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.holder{width:100%;display:grid;grid-template-columns:34px 1fr auto;grid-template-rows:auto auto;column-gap:12px;align-items:center;text-align:left;
+  padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--fg);cursor:pointer;min-height:56px}
+.holder[aria-pressed="true"]{border-color:var(--hc);background:var(--panel2)}
+.holder:disabled{cursor:default}
+.dot{grid-row:1/3;width:34px;height:34px;border-radius:50%;background:var(--hc);color:#0a0807;display:flex;align-items:center;justify-content:center;font-weight:600}
+.holder .nm{font-weight:500}
+.holder .ct{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px}
+.bar{grid-column:2/4;height:3px;background:var(--line);border-radius:2px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--hc)}
+.chips{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-width:48px;min-height:40px;padding:0 10px;border-radius:6px;border:1px solid var(--hc);background:transparent;color:var(--fg);font:500 13px var(--sans);cursor:pointer;font-variant-numeric:tabular-nums}
+.chip:hover{background:var(--panel2)}
+.note{margin:0 0 14px;color:var(--muted)}
+.btn{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line2);background:var(--panel2);color:var(--fg);font:500 14px var(--sans);cursor:pointer}
+.btn:hover{border-color:var(--gold)}
+.btn.primary{background:var(--coral);border-color:var(--coral);color:#1d0e08}
+.btn.danger{color:#ffa391;border-color:#6b2c22}
+.btn[disabled]{opacity:.45;cursor:default}
+.tools{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;margin-bottom:16px}
+.who{display:flex;align-items:center;gap:10px;font-weight:500}
+.who .dot{width:28px;height:28px;font-size:13px}
+.seg{display:flex;gap:4px;align-items:center}
+.seg span{color:var(--muted);margin-right:6px}
+.seg button{width:40px;height:40px;border-radius:6px;border:1px solid var(--line2);background:var(--panel);color:var(--muted);font:500 14px var(--sans);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:#0a0807}
+.check{display:flex;align-items:center;gap:8px;min-height:40px;cursor:pointer;color:var(--muted)}
+.check input{width:18px;height:18px;accent-color:var(--coral)}
+.mapwrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 16px 20px}
+#map{display:grid;grid-template-columns:30px repeat(20,var(--cell)) 30px;gap:4px;width:max-content;margin:0 auto}
+.stage{grid-column:1/-1;height:112px;border:1px solid var(--line2);border-radius:4px 4px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:10px 0 8px;margin-bottom:14px;background:linear-gradient(180deg,#120e0b,#0e0b09)}
+.stage .tt{font-size:11px;font-weight:500;letter-spacing:.5em;text-indent:.5em;color:var(--gold)}
+.stage svg{height:72px;width:auto;color:var(--gold);opacity:.55;display:block}
+.colh{font-size:10px;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
+.rowl{display:flex;align-items:center;justify-content:center;font:400 22px var(--serif);color:var(--gold)}
+.gap{grid-column:1/-1;height:14px;display:flex;align-items:center;justify-content:center;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.seat{width:var(--cell);height:var(--cell);padding:0;border-radius:5px;border:1px solid var(--line2);background:#17120f;color:var(--muted);font:400 12px var(--sans);font-variant-numeric:tabular-nums;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.seat.free:hover{border-color:var(--gold);color:var(--fg)}
+.seat.fold{border-style:dashed}
+.seat.taken{background:var(--hc);border-color:var(--hc);color:#0a0807;font-weight:600}
+.seat.taken.mine{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--hc)}
+.seat.blocked{cursor:default;border-color:transparent}
+.seat.wheel{background:repeating-linear-gradient(135deg,#1c3550 0 4px,#122438 4px 8px);color:var(--blue)}
+.seat.proj{background:repeating-linear-gradient(135deg,#5a1d15 0 4px,#33110c 4px 8px);color:#e98a78;font-size:11px}
+.seat.pv-ok{border-color:var(--gold);background:#2d2417;color:var(--fg)}
+.seat.pv-bad{border-color:var(--danger)}
+.legend{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;color:var(--muted);font-size:13px}
+.legend li{display:flex;align-items:center;gap:8px}
+.sw{width:16px;height:16px;border-radius:4px;border:1px solid var(--line2);flex:none}
+.sw.f{background:#17120f}.sw.d{border-style:dashed;background:#17120f}
+.sw.t{background:conic-gradient(var(--coral),var(--gold),var(--blue),#8ccf9e,#b79ae6,var(--coral));border:0}
+.sw.w{background:repeating-linear-gradient(135deg,#1c3550 0 3px,#122438 3px 6px)}
+.sw.p{background:repeating-linear-gradient(135deg,#5a1d15 0 3px,#33110c 3px 6px)}
+.door{max-width:680px;padding-top:8px}
+.door h2,.login h2{margin:0 0 12px;font:400 26px/1.1 var(--serif)}
+.door label,.login label{display:block;margin-bottom:8px;font-weight:500}
+.door input[type=text],.login input[type=text]{width:100%;min-height:56px;padding:0 16px;font:500 20px var(--sans);background:var(--panel);color:var(--fg);border:1px solid var(--line2);border-radius:8px;letter-spacing:.04em;text-transform:uppercase}
+.login{max-width:460px;margin:48px auto 0}
+.login p{color:var(--muted)}
+.login .btn{width:100%;margin-top:14px;min-height:52px}
+.err{margin-top:12px;color:#ffa391}
+.scanbox{margin:0 0 18px;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:#000;position:relative}
+.scanbox video{display:block;width:100%;max-height:360px;object-fit:cover}
+.scanbox .aim{position:absolute;inset:50% auto auto 50%;width:56%;aspect-ratio:1;transform:translate(-50%,-50%);border:2px solid var(--gold);border-radius:12px;pointer-events:none;box-shadow:0 0 0 999px rgba(0,0,0,.35)}
+.scanrow{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.res{margin:18px 0 0;padding:18px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.res.ok{border-color:#3f7a52}.res.warn{border-color:#a8782a}.res.bad{border-color:#6b2c22}
+.res .big{font:400 34px/1.1 var(--serif);margin:0 0 4px}
+.res p{margin:4px 0}
+.res .btn{margin-top:12px}
+.dstat{display:flex;flex-wrap:wrap;gap:12px 36px;margin:28px 0 16px}
+.filt{margin-bottom:14px;flex-wrap:wrap}
+.filt button{width:auto;padding:0 16px;height:44px}
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rows li{display:block}
+.dr{width:100%;display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:center;gap:12px;min-height:60px;padding:8px 14px;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:var(--fg);text-align:left;cursor:pointer}
+.dr .sa{font:400 30px/1 var(--serif)}
+.dr .nm2{overflow-wrap:anywhere}
+.dr .stt{font-size:13px;color:var(--muted);text-align:right}
+.dr[aria-pressed="true"]{border-color:#3f7a52;background:#14221a}
+.dr[aria-pressed="true"] .stt{color:#8ccf9e}
+.empty{color:var(--muted);padding:18px 0}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.76);display:grid;place-items:center;padding:16px;overflow:auto}
+.sheet{width:100%;max-width:780px;background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:20px}
+.sheet-head{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:14px}
+.sheet-head h2{margin:0;font:400 30px/1.1 var(--serif)}
+.sheet-head p{margin:2px 0 0;color:var(--muted)}
+.x{width:44px;height:44px;border-radius:8px;border:1px solid var(--line2);background:none;color:var(--fg);font-size:22px;cursor:pointer;flex:none}
+#mImg{display:block;width:100%;height:auto;border-radius:6px}
+.hint{color:var(--muted);margin:12px 0 0;font-size:13px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:min(560px,calc(100vw - 32px));padding:12px 18px;background:var(--fg);color:#0a0807;border-radius:8px;font-weight:500;z-index:60}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .panel{order:-1}
+  .holders{grid-template-columns:repeat(2,minmax(0,1fr))}
+  :root{--cell:36px}
+}
+@media (max-width:480px){ .holders{grid-template-columns:minmax(0,1fr)} }
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <section class="login" id="login" hidden>
+    <p class="eyebrow">Alumnos de Rodrigo Zamora</p>
+    <h1 style="font-size:64px">Boletera</h1>
+    <p>Recital de piano · viernes 11 de diciembre de 2026 · 9:00 pm · Foro Lenin</p>
+    <h2 style="margin-top:28px">Entra con tu código</h2>
+    <label for="codeIn">Código personal</label>
+    <input type="text" id="codeIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Por ejemplo 7K3F9A21">
+    <button class="btn primary" id="loginBtn" type="button">Entrar</button>
+    <p class="err" id="loginErr" role="alert" hidden></p>
+  </section>
+
+  <section id="app" hidden>
+    <header>
+      <div class="top">
+        <div>
+          <p class="eyebrow">Alumnos de Rodrigo Zamora</p>
+          <h1>Boletera</h1>
+          <p class="sub">Recital de piano · viernes 11 de diciembre de 2026 · 9:00 pm · Foro Lenin</p>
+        </div>
+        <div class="me"><span>Hola, <b id="meName"></b></span><button class="btn" id="logout" type="button">Salir</button></div>
+      </div>
+      <div class="stats" id="stats"></div>
+    </header>
+    <div class="banner" id="banner" hidden></div>
+
+    <div class="tabs" role="tablist" aria-label="Secciones" id="tabs">
+      <button class="tab" role="tab" id="tabSeats" aria-selected="true" aria-controls="viewSeats" type="button">Asientos</button>
+      <button class="tab" role="tab" id="tabDoor" aria-selected="false" aria-controls="viewDoor" type="button">Entrada</button>
+    </div>
+
+    <section id="viewSeats" role="tabpanel" aria-labelledby="tabSeats">
+      <div class="layout">
+        <div>
+          <div class="tools">
+            <div class="who" id="who"></div>
+            <div class="seg" id="seg" role="group" aria-label="Asientos juntos"></div>
+            <label class="check" for="proj" id="projWrap"><input type="checkbox" id="proj"> Usar E9 a E12 (sin proyector)</label>
+          </div>
+          <div class="mapwrap"><div id="map" role="group" aria-label="Mapa de asientos del Foro Lenin"></div></div>
+          <ul class="legend">
+            <li><span class="sw f"></span>Libre</li>
+            <li><span class="sw t"></span>Asignado (la letra es la inicial de quien lo tiene)</li>
+            <li><span class="sw d"></span>Silla plegable</li>
+            <li><span class="sw w"></span>Silla de ruedas</li>
+            <li><span class="sw p"></span>Se inhabilita con proyector</li>
+          </ul>
+        </div>
+        <aside class="panel">
+          <div>
+            <p class="label">Boletos por persona</p>
+            <ul class="holders" id="holders"></ul>
+          </div>
+          <div id="detail"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="viewDoor" role="tabpanel" aria-labelledby="tabDoor" hidden>
+      <div class="door">
+        <h2>Entrada al foro</h2>
+        <div class="scanrow">
+          <button class="btn primary" id="scanBtn" type="button">Escanear boleto con la cámara</button>
+        </div>
+        <div class="scanbox" id="scanBox" hidden>
+          <video id="vid" playsinline muted></video>
+          <div class="aim" aria-hidden="true"></div>
+        </div>
+        <label for="doorIn">O escribe el código del boleto o el asiento</label>
+        <input type="text" id="doorIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="FL26-E7-K3F9 o E7">
+        <div id="doorRes" aria-live="polite"></div>
+        <div class="dstat" id="doorStat"></div>
+        <div class="seg filt" id="doorFilt" role="group" aria-label="Filtrar lista"></div>
+        <ul class="rows" id="doorRows"></ul>
+      </div>
+    </section>
+  </section>
+</div>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div><h2 id="mTitle"></h2><p id="mSub"></p></div>
+      <button class="x" id="mClose" type="button" aria-label="Cerrar">&times;</button>
+    </div>
+    <img id="mImg" alt="Boleto digital con código QR">
+    <div class="actions">
+      <button class="btn primary" id="mDl" type="button">Descargar boleto</button>
+      <button class="btn" id="mShare" type="button" hidden>Compartir</button>
+      <button class="btn danger" id="mRel" type="button">Liberar asiento</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script>
+'use strict';
+/* ===== CONFIGURACIÓN: pega aquí los dos datos de tu proyecto de Supabase ===== */
+var SUPABASE_URL = 'https://atcfupgnkpzvoyquqbei.supabase.co';
+var SUPABASE_KEY = 'sb_publishable_8UgqzuES9CjCaturrNkP5Q_7QwKyobT';
+/* ============================================================================ */
+
+var ROWS = ['A','B','C','D','E','F','G','H','I','J','K'];
+var COLS = 20, LIMIT = 15;
+var COLORS = {zamora:'#f3ece0', cecilia:'#ff8a6b', ricardo:'#e8b25c', matias:'#6fb0e6', dario:'#8ccf9e', ines:'#b79ae6'};
+var PROJ = ['E9','E10','E11','E12'], WHEEL = ['C1','C2'];
+var S = {code:null, me:null, holders:[], seats:{}, config:{}, active:null, together:1, tab:'seats', filter:'all', modal:null, focusId:null, doorCard:null};
+
+var photo = new Image();
+var photoReady = new Promise(function(res){ photo.onload = function(){ res(true); }; photo.onerror = function(){ res(false); }; });
+photo.src = 'foro.jpg';
+
+function $(s){ return document.querySelector(s); }
+function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function toast(msg){ var t = $('#toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function(){ t.hidden = true; }, 3800); }
+function store(k, v){ try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e){} }
+function load(k){ try { return localStorage.getItem(k); } catch (e){ return null; } }
+
+/* ---------- servidor ---------- */
+function configured(){ return SUPABASE_URL.indexOf('http') === 0 && SUPABASE_KEY.indexOf('PEGA_') !== 0; }
+async function rpc(fn, args){
+  var h = {'Content-Type':'application/json', apikey:SUPABASE_KEY};
+  if (SUPABASE_KEY.indexOf('eyJ') === 0) h.Authorization = 'Bearer ' + SUPABASE_KEY;
+  var r = await fetch(SUPABASE_URL.replace(/\/+$/, '') + '/rest/v1/rpc/' + fn, {method:'POST', headers:h, body:JSON.stringify(args || {})});
+  var t = await r.text(), j = null;
+  try { j = t ? JSON.parse(t) : null; } catch (e){}
+  if (!r.ok){ var err = new Error((j && j.message) || ('HTTP ' + r.status)); err.status = r.status; throw err; }
+  return j;
+}
+function errText(e){
+  var m = String((e && e.message) || '');
+  var p = m.split(':');
+  if (m.indexOf('seat_taken') === 0) return 'El asiento ' + p[1] + ' ya lo tomaron. Elige otro.';
+  if (m.indexOf('blocked') === 0) return p[1] === 'occupied' ? 'Hay asientos de E9 a E12 asignados. Libéralos primero.' : 'El asiento ' + p[1] + ' no está disponible.';
+  if (m.indexOf('limit') === 0) return 'Ya tienes tus ' + LIMIT + ' boletos.';
+  if (m.indexOf('forbidden') === 0) return 'Tu código no permite esta acción.';
+  if (m.indexOf('bad_token') === 0) return 'El código del boleto no coincide con ese asiento.';
+  if (m.indexOf('no_seat') === 0) return 'Ese asiento no tiene boleto asignado.';
+  if (m.indexOf('invalid_seat') === 0) return 'Asiento no válido.';
+  if (!navigator.onLine || m.indexOf('Failed to fetch') > -1 || m.indexOf('NetworkError') > -1) return 'Sin conexión. Revisa tu internet.';
+  return 'Algo falló. Intenta de nuevo.';
+}
+async function refresh(){
+  var st = await rpc('get_state', {p_code:S.code});
+  if (!st){ logout(true); return; }
+  S.me = st.me; S.holders = st.holders || []; S.config = st.config || {};
+  var m = {}; (st.seats || []).forEach(function(s){ m[s.id] = s; }); S.seats = m;
+  if (!S.active) S.active = S.me.holder;
+  render();
+}
+
+/* ---------- utilidades de asientos ---------- */
+function holderName(id){ var h = S.holders.filter(function(x){ return x.id === id; })[0]; return h ? h.name : id; }
+function holderColor(id){ return COLORS[id] || '#d4b685'; }
+function holderShort(id){ return holderName(id).charAt(0).toUpperCase(); }
+function projFree(){ return S.config.proj_free === true; }
+function blockedReason(id){
+  if (WHEEL.indexOf(id) > -1) return 'wheel';
+  if (PROJ.indexOf(id) > -1 && !projFree()) return 'proj';
+  return null;
+}
+function seatOrder(id){ return ROWS.indexOf(id[0]) * 100 + parseInt(id.slice(1), 10); }
+function seatsOf(hid){ return Object.keys(S.seats).filter(function(id){ return S.seats[id].holder === hid; }).sort(function(a, b){ return seatOrder(a) - seatOrder(b); }); }
+function codeOf(id){ return 'FL26-' + id + '-' + S.seats[id].token; }
+function canEditHolder(){ return S.me && (S.me.role === 'admin' || S.me.role === 'holder'); }
+function timeStr(iso){ try { return new Date(iso).toLocaleTimeString('es-MX', {hour:'numeric', minute:'2-digit'}); } catch (e){ return ''; } }
+
+async function assign(startId){
+  var hid = S.active, n = S.together, row = startId[0], num = parseInt(startId.slice(1), 10);
+  var left = LIMIT - seatsOf(hid).length;
+  if (left <= 0){ toast(holderName(hid) + ' ya tiene sus ' + LIMIT + ' boletos.'); return; }
+  if (n > left){ toast('Quedan ' + left + (left === 1 ? ' boleto.' : ' boletos.')); return; }
+  var ids = [];
+  for (var i = 0; i < n; i++){
+    var sid = row + (num + i);
+    if (num + i > COLS || blockedReason(sid) || S.seats[sid]){ toast('No hay ' + n + ' asientos libres seguidos desde ' + startId + '.'); return; }
+    ids.push(sid);
+  }
+  S.focusId = startId;
+  try { await rpc('claim_seats', {p_code:S.code, p_seats:ids, p_holder:hid}); await refresh(); }
+  catch (e){ toast(errText(e)); try { await refresh(); } catch (e2){} }
+}
+
+/* ---------- boleto ---------- */
+async function drawTicket(id){
+  var s = S.seats[id], row = id[0], num = id.slice(1);
+  var W = 1200, HT = 500, BG = '#0a0807', INK = '#1b1713';
+  var cv = document.createElement('canvas'); cv.width = W; cv.height = HT;
+  var x = cv.getContext('2d');
+  try {
+    await Promise.all([
+      document.fonts.load('300 64px "Cormorant Garamond"'), document.fonts.load('italic 300 64px "Cormorant Garamond"'),
+      document.fonts.load('400 30px "Cormorant Garamond"'), document.fonts.load('italic 400 30px "Cormorant Garamond"'),
+      document.fonts.load('500 14px Inter')
+    ]);
+  } catch (e) {}
+  var SERIF = '"Cormorant Garamond", Georgia, serif', SANS = 'Inter, system-ui, sans-serif';
+  function spaced(px){ if ('letterSpacing' in x) x.letterSpacing = px + 'px'; }
+  x.fillStyle = BG; x.fillRect(0, 0, W, HT);
+  if (await photoReady){
+    var sc = Math.max(300 / photo.width, HT / photo.height), sw = 300 / sc, sh = HT / sc;
+    x.drawImage(photo, (photo.width - sw) / 2, (photo.height - sh) / 2, sw, sh, 0, 0, 300, HT);
+    var g = x.createLinearGradient(190, 0, 300, 0);
+    g.addColorStop(0, 'rgba(10,8,7,0)'); g.addColorStop(1, 'rgba(10,8,7,1)');
+    x.fillStyle = g; x.fillRect(190, 0, 110, HT);
+  }
+  x.textBaseline = 'alphabetic';
+  x.fillStyle = '#d4b685'; x.font = '500 14px ' + SANS; spaced(5);
+  x.fillText('ALUMNOS DE RODRIGO ZAMORA', 330, 66); spaced(0);
+  x.fillStyle = '#f6efe3'; x.font = '300 66px ' + SERIF;
+  x.fillText('Recital ', 330, 138);
+  var w1 = x.measureText('Recital ').width;
+  x.font = 'italic 300 66px ' + SERIF; x.fillText('de piano', 330 + w1, 138);
+  x.fillStyle = '#ff8a6b'; x.fillRect(330, 162, 46, 3);
+  x.fillStyle = '#f6efe3'; x.font = '400 30px ' + SERIF;
+  x.fillText('Viernes 11 de diciembre de 2026', 330, 212);
+  x.fillStyle = '#ff8a6b'; x.font = 'italic 400 30px ' + SERIF;
+  x.fillText('9:00 pm', 330, 252);
+  var w2 = x.measureText('9:00 pm').width;
+  x.fillStyle = '#f6efe3'; x.font = '300 30px ' + SERIF;
+  x.fillText('  ·  Foro Lenin', 330 + w2, 252);
+  x.fillStyle = '#d4b685'; x.font = '500 12px ' + SANS; spaced(4);
+  x.fillText('FILA', 330, 320); x.fillText('ASIENTO', 470, 320); spaced(0);
+  x.fillStyle = '#f6efe3'; x.font = '300 92px ' + SERIF;
+  x.fillText(row, 330, 408); x.fillText(num, 470, 408);
+  if (row === 'K'){ x.fillStyle = '#b9ad98'; x.font = '400 14px ' + SANS; x.fillText('Silla plegable', 330, 432); }
+  x.fillStyle = '#3a3025'; x.fillRect(330, 448, 480, 1);
+  x.fillStyle = '#ff8a6b'; x.font = '500 15px ' + SANS; spaced(6);
+  x.fillText('CORTESÍA  ·  ACCESO LIBRE', 330, 480); spaced(0);
+  x.fillStyle = '#f3ece0'; x.fillRect(850, 0, 350, HT);
+  x.fillStyle = BG; x.beginPath(); x.arc(850, 0, 18, 0, Math.PI * 2); x.fill();
+  x.beginPath(); x.arc(850, HT, 18, 0, Math.PI * 2); x.fill();
+  x.strokeStyle = '#c9b99a'; x.lineWidth = 1.5; x.setLineDash([6, 6]);
+  x.beginPath(); x.moveTo(868, 30); x.lineTo(868, HT - 30); x.stroke(); x.setLineDash([]);
+  var code = codeOf(id), qx = 912, qy = 52, size = 250;
+  if (typeof qrcode === 'function'){
+    var q = qrcode(0, 'M'); q.addData(code); q.make();
+    var n = q.getModuleCount(), cs = Math.floor(size / n), off = Math.floor((size - cs * n) / 2);
+    x.fillStyle = INK;
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (q.isDark(r, c)) x.fillRect(qx + off + c * cs, qy + off + r * cs, cs, cs);
+  }
+  x.textAlign = 'center';
+  x.fillStyle = INK; x.font = '500 22px ui-monospace, Menlo, Consolas, monospace'; x.fillText(code, 1035, 342);
+  x.font = '400 24px ' + SERIF; x.fillText('Invita: ' + holderName(s.holder), 1035, 386);
+  x.fillStyle = '#5b5144'; x.font = '400 13px ' + SANS; x.fillText('Presenta este código en la entrada', 1035, 424);
+  x.fillText('Boleto personal de un solo uso', 1035, 446);
+  x.textAlign = 'left';
+  return cv;
+}
+function toBlob(cv){ return new Promise(function(res){ cv.toBlob(res, 'image/png'); }); }
+function ticketName(id){ return 'Boleto Foro Lenin Fila ' + id[0] + ' Asiento ' + id.slice(1) + '.png'; }
+function saveBlob(blob, name){
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 5000);
+}
+async function downloadOne(id){ try { saveBlob(await toBlob(await drawTicket(id)), ticketName(id)); } catch (e){ toast('No se pudo descargar.'); } }
+async function downloadZip(hid){
+  var ids = seatsOf(hid).filter(function(id){ return S.seats[id].token; });
+  if (!ids.length || typeof JSZip !== 'function') return;
+  try {
+    var zip = new JSZip();
+    for (var i = 0; i < ids.length; i++) zip.file(ticketName(ids[i]), await toBlob(await drawTicket(ids[i])));
+    saveBlob(await zip.generateAsync({type:'blob'}), 'Boletos ' + holderName(hid) + '.zip');
+  } catch (e){ toast('No se pudo crear el zip.'); }
+}
+
+/* ---------- ventana del boleto ---------- */
+var lastFocus = null, relTimer = null, shareFile = null;
+async function openModal(id){
+  var s = S.seats[id]; if (!s || !s.token) return;
+  var cv = await drawTicket(id);
+  S.modal = id; lastFocus = document.activeElement;
+  $('#mTitle').textContent = 'Fila ' + id[0] + ' · Asiento ' + id.slice(1);
+  $('#mSub').textContent = 'Invita ' + holderName(s.holder) + ' · ' + codeOf(id);
+  $('#mImg').src = cv.toDataURL('image/png');
+  shareFile = null; $('#mShare').hidden = true;
+  try {
+    var f = new File([await toBlob(cv)], ticketName(id), {type:'image/png'});
+    if (navigator.canShare && navigator.canShare({files:[f]})){ shareFile = f; $('#mShare').hidden = false; }
+  } catch (e){}
+  resetRelease();
+  $('#modal').hidden = false; $('#mClose').focus();
+}
+function closeModal(){ $('#modal').hidden = true; S.modal = null; resetRelease(); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+function resetRelease(){ clearTimeout(relTimer); $('#mRel').textContent = 'Liberar asiento'; $('#mRel').dataset.arm = ''; }
+
+/* ---------- pintado ---------- */
+function holdersShown(){ return S.me.role === 'admin' ? S.holders : S.holders.filter(function(h){ return h.id === S.me.holder; }); }
+function render(){
+  if (!S.me) return;
+  $('#meName').textContent = S.me.name;
+  var role = S.me.role;
+  $('#tabSeats').hidden = role === 'door'; $('#tabDoor').hidden = role === 'holder';
+  $('#tabs').hidden = role !== 'admin';
+  if (role === 'door') S.tab = 'door'; else if (role === 'holder') S.tab = 'seats';
+  $('#viewSeats').hidden = S.tab !== 'seats'; $('#viewDoor').hidden = S.tab !== 'door';
+  $('#tabSeats').setAttribute('aria-selected', String(S.tab === 'seats')); $('#tabDoor').setAttribute('aria-selected', String(S.tab === 'door'));
+  renderStats(); $('#stats').hidden = role === 'door';
+  if (S.tab === 'seats'){ renderTools(); renderMap(); renderHolders(); renderDetail(); } else renderDoor();
+  if (S.modal && (!S.seats[S.modal] || !S.seats[S.modal].token)) closeModal();
+}
+function renderStats(){
+  var box = $('#stats'); box.textContent = '';
+  var rows;
+  if (S.me.role === 'door'){
+    var all = Object.keys(S.seats), inn = all.filter(function(id){ return S.seats[id].used; }).length;
+    rows = [[inn, ' / ' + all.length, 'Han llegado'], [all.length - inn, '', 'Faltan']];
+  } else if (S.me.role === 'holder'){
+    var mine = seatsOf(S.me.holder).length;
+    rows = [[mine, ' / ' + LIMIT, 'Tus boletos'], [LIMIT - mine, '', 'Por asignar']];
+  } else {
+    var total = S.holders.length * LIMIT, given = Object.keys(S.seats).length;
+    var free = 0; ROWS.forEach(function(r){ for (var n = 1; n <= COLS; n++){ var id = r + n; if (!blockedReason(id) && !S.seats[id]) free++; } });
+    rows = [[given, ' / ' + total, 'Boletos asignados'], [total - given, '', 'Por asignar'], [free, '', 'Asientos libres en sala']];
+  }
+  rows.forEach(function(r){
+    var d = el('div', 'stat'), b = el('b', null, String(r[0]));
+    if (r[1]) b.appendChild(el('i', null, r[1]));
+    d.appendChild(b); d.appendChild(el('span', null, r[2])); box.appendChild(d);
+  });
+}
+function renderTools(){
+  var who = $('#who'); who.textContent = '';
+  var dot = el('span', 'dot', holderShort(S.active)); dot.style.setProperty('--hc', holderColor(S.active));
+  who.appendChild(dot);
+  who.appendChild(el('span', null, 'Asignando a ' + holderName(S.active) + ' · ' + seatsOf(S.active).length + ' de ' + LIMIT));
+  var seg = $('#seg'); seg.textContent = ''; seg.appendChild(el('span', null, 'Juntos'));
+  for (var n = 1; n <= 6; n++){
+    (function(n){
+      var b = el('button', null, String(n)); b.type = 'button';
+      b.setAttribute('aria-pressed', String(S.together === n));
+      b.setAttribute('aria-label', n + (n === 1 ? ' asiento' : ' asientos seguidos'));
+      b.onclick = function(){ S.together = n; renderTools(); };
+      seg.appendChild(b);
+    })(n);
+  }
+  $('#projWrap').hidden = S.me.role !== 'admin';
+  $('#proj').checked = projFree();
+}
+function seatEl(r, n){
+  var id = r + n, b = el('button', 'seat'); b.type = 'button'; b.dataset.id = id; b.dataset.r = ROWS.indexOf(r); b.dataset.c = n;
+  var s = S.seats[id], block = blockedReason(id);
+  if (block){
+    b.classList.add('blocked', block); b.disabled = true;
+    if (block === 'wheel'){
+      b.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M12 8v6h5l2 5"/><path d="M12 11h5"/><path d="M8.5 13.5a5 5 0 1 0 6.5 6"/></svg>';
+      b.setAttribute('aria-label', 'Fila ' + r + ' asiento ' + n + ', área de silla de ruedas');
+    } else { b.textContent = n; b.setAttribute('aria-label', 'Fila ' + r + ' asiento ' + n + ', inhabilitado si se usa proyector'); }
+  } else if (s){
+    b.classList.add('taken'); b.style.setProperty('--hc', holderColor(s.holder)); b.textContent = holderShort(s.holder);
+    if (S.active === s.holder) b.classList.add('mine');
+    b.setAttribute('aria-label', 'Fila ' + r + ' asiento ' + n + ', de ' + holderName(s.holder) + (s.token ? '. Abrir boleto' : ', ocupado'));
+  } else {
+    b.classList.add('free'); if (r === 'K') b.classList.add('fold'); b.textContent = n;
+    b.setAttribute('aria-label', 'Fila ' + r + ' asiento ' + n + ', libre' + (r === 'K' ? ', silla plegable' : ''));
+  }
+  return b;
+}
+var PIANO = '<svg viewBox="0 0 130 100" role="img" aria-label="Piano de cola, con la cola hacia la derecha"><g transform="translate(130 0) rotate(90)" fill="currentColor"><path d="M10 115 V38 C10 12 30 4 48 4 C66 4 74 20 76 40 C78 58 84 66 92 74 C98 80 100 90 100 104 V115 Z"/><rect x="10" y="118" width="90" height="8" rx="1"/></g></svg>';
+function renderMap(){
+  var map = $('#map'); map.textContent = '';
+  var stage = el('div', 'stage'); stage.appendChild(el('span', 'tt', 'ESCENARIO')); stage.insertAdjacentHTML('beforeend', PIANO); map.appendChild(stage);
+  map.appendChild(el('span'));
+  for (var n = 1; n <= COLS; n++) map.appendChild(el('span', 'colh', String(n)));
+  map.appendChild(el('span'));
+  ROWS.forEach(function(r){
+    if (r === 'K') map.appendChild(el('div', 'gap', 'Fila K · sillas plegables'));
+    map.appendChild(el('span', 'rowl', r));
+    for (var n = 1; n <= COLS; n++) map.appendChild(seatEl(r, n));
+    map.appendChild(el('span', 'rowl', r));
+  });
+  if (S.focusId){ var f = map.querySelector('.seat[data-id="' + S.focusId + '"]'); if (f && !f.disabled) f.focus({preventScroll:true}); S.focusId = null; }
+}
+function renderHolders(){
+  var ul = $('#holders'); ul.textContent = '';
+  var admin = S.me.role === 'admin';
+  holdersShown().forEach(function(h){
+    var cnt = seatsOf(h.id).length, li = el('li'), b = el('button', 'holder'); b.type = 'button';
+    b.style.setProperty('--hc', holderColor(h.id)); b.setAttribute('aria-pressed', String(S.active === h.id));
+    if (!admin) b.disabled = true;
+    b.appendChild(el('span', 'dot', h.name.charAt(0).toUpperCase())); b.appendChild(el('span', 'nm', h.name));
+    b.appendChild(el('span', 'ct', cnt + ' / ' + LIMIT));
+    var bar = el('span', 'bar'), fill = el('i'); fill.style.width = Math.min(100, cnt / LIMIT * 100) + '%'; bar.appendChild(fill); b.appendChild(bar);
+    b.onclick = function(){ S.active = h.id; render(); };
+    li.appendChild(b); ul.appendChild(li);
+  });
+}
+function renderDetail(){
+  var ids = seatsOf(S.active), box = $('#detail'); box.textContent = '';
+  box.appendChild(el('p', 'label', 'Boletos de ' + holderName(S.active)));
+  if (!ids.length){ box.appendChild(el('p', 'note', 'Todavía no hay asientos. Toca uno libre en el mapa para asignarlo.')); return; }
+  box.appendChild(el('p', 'note', ids.length + ' de ' + LIMIT + ' · quedan ' + (LIMIT - ids.length) + '. Toca un asiento para ver su boleto.'));
+  var ul = el('ul', 'chips');
+  ids.forEach(function(id){
+    var li = el('li'), b = el('button', 'chip', id); b.type = 'button'; b.style.setProperty('--hc', holderColor(S.active));
+    b.setAttribute('aria-label', 'Ver boleto de fila ' + id[0] + ' asiento ' + id.slice(1));
+    b.onclick = function(){ openModal(id); }; li.appendChild(b); ul.appendChild(li);
+  });
+  box.appendChild(ul);
+  if (typeof JSZip === 'function'){
+    var z = el('button', 'btn primary', 'Descargar los ' + ids.length + ' boletos (.zip)'); z.type = 'button';
+    z.onclick = function(){ downloadZip(S.active); }; box.appendChild(z);
+  }
+}
+
+/* ---------- entrada ---------- */
+function setCard(c){ S.doorCard = c; renderDoorCard(); }
+function renderDoorCard(){
+  var box = $('#doorRes'); box.textContent = '';
+  var c = S.doorCard; if (!c) return;
+  var d = el('div', 'res ' + c.cls); d.appendChild(el('p', 'big', c.big));
+  (c.lines || []).forEach(function(l){ d.appendChild(el('p', null, l)); });
+  if (c.btn){ var b = el('button', 'btn ' + (c.btn.primary ? 'primary' : ''), c.btn.label); b.type = 'button'; b.onclick = c.btn.fn; d.appendChild(b); }
+  box.appendChild(d);
+}
+async function doCheckin(seat, token, set){
+  try {
+    var r = await rpc('checkin', {p_code:S.code, p_seat:seat, p_token:token || null, p_set:set});
+    await refresh();
+    if (!set) return r;
+    var lbl = 'Fila ' + seat[0] + ' · Asiento ' + seat.slice(1);
+    if (r.already) setCard({cls:'warn', big:lbl, lines:['Invita ' + r.name, 'Este boleto ya entró' + (r.used_at ? ' a las ' + timeStr(r.used_at) : '') + '.'], btn:{label:'Deshacer entrada', fn:function(){ doCheckin(seat, null, false).then(function(){ setCard(null); }); }}});
+    else setCard({cls:'ok', big:lbl, lines:['Invita ' + r.name, 'Entrada registrada.']});
+    return r;
+  } catch (e){ setCard({cls:'bad', big:'No válido', lines:[errText(e)]}); }
+}
+function lookupTyped(){
+  var raw = $('#doorIn').value.trim().toUpperCase().replace(/\s+/g, '');
+  if (!raw){ setCard(null); return; }
+  var m = raw.match(/^FL26-([A-K]\d{1,2})-([A-Z0-9]{4})$/);
+  if (m){ doCheckin(m[1], m[2], true).then(function(){ $('#doorIn').value = ''; }); return; }
+  m = raw.match(/^([A-K])(\d{1,2})$/);
+  if (m){
+    var id = m[1] + parseInt(m[2], 10), s = S.seats[id];
+    if (!s){ setCard({cls:'bad', big:'Sin boleto', lines:['El asiento ' + id + ' no tiene boleto asignado.']}); return; }
+    var lbl = 'Fila ' + id[0] + ' · Asiento ' + id.slice(1);
+    setCard({cls: s.used ? 'warn' : 'ok', big:lbl, lines:['Invita ' + holderName(s.holder), s.used ? 'Ya entró' + (s.used_at ? ' a las ' + timeStr(s.used_at) : '') + '.' : 'Boleto válido, todavía no ha entrado.'],
+      btn:{primary:!s.used, label:s.used ? 'Deshacer entrada' : 'Marcar entrada', fn:function(){ doCheckin(id, null, !s.used).then(function(){ $('#doorIn').value = ''; setCard(null); }); }}});
+    return;
+  }
+  setCard({cls:'bad', big:'Código no reconocido', lines:['Escribe el código completo, por ejemplo FL26-E7-K3F9, o solo el asiento, por ejemplo E7.']});
+}
+function renderDoor(){
+  renderDoorCard();
+  var all = Object.keys(S.seats).sort(function(a, b){ return seatOrder(a) - seatOrder(b); });
+  var inn = all.filter(function(id){ return S.seats[id].used; }).length;
+  var st = $('#doorStat'); st.textContent = '';
+  [[inn, 'Han llegado'], [all.length - inn, 'Faltan'], [all.length, 'Boletos']].forEach(function(r){
+    var d = el('div', 'stat'); d.appendChild(el('b', null, String(r[0]))); d.appendChild(el('span', null, r[1])); st.appendChild(d);
+  });
+  var fl = $('#doorFilt'); fl.textContent = '';
+  [['all', 'Todos'], ['missing', 'Faltan'], ['in', 'Llegaron']].forEach(function(f){
+    var b = el('button', null, f[1]); b.type = 'button'; b.setAttribute('aria-pressed', String(S.filter === f[0]));
+    b.onclick = function(){ S.filter = f[0]; renderDoor(); }; fl.appendChild(b);
+  });
+  var ul = $('#doorRows'); ul.textContent = '';
+  var shown = all.filter(function(id){ var u = S.seats[id].used; return S.filter === 'all' || (S.filter === 'in' ? u : !u); });
+  if (!shown.length){ ul.appendChild(el('li', 'empty', all.length ? 'No hay boletos en esta lista.' : 'Todavía no hay boletos asignados.')); return; }
+  shown.forEach(function(id){
+    var s = S.seats[id], li = el('li'), b = el('button', 'dr'); b.type = 'button';
+    b.setAttribute('aria-pressed', String(!!s.used));
+    b.setAttribute('aria-label', 'Fila ' + id[0] + ' asiento ' + id.slice(1) + ', ' + holderName(s.holder) + ', ' + (s.used ? 'ya llegó, tocar para deshacer' : 'falta, tocar para marcar llegada'));
+    b.appendChild(el('span', 'sa', id)); b.appendChild(el('span', 'nm2', holderName(s.holder)));
+    b.appendChild(el('span', 'stt', s.used ? 'Llegó' + (s.used_at ? ' ' + timeStr(s.used_at) : '') : 'Falta'));
+    b.onclick = function(){ rpc('checkin', {p_code:S.code, p_seat:id, p_token:null, p_set:!s.used}).then(refresh).catch(function(e){ toast(errText(e)); }); };
+    li.appendChild(b); ul.appendChild(li);
+  });
+}
+
+/* ---------- escáner de cámara ---------- */
+var scan = {stream:null, timer:0, det:null, busy:false, last:'', lastAt:0, cv:null};
+async function startScan(){
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ toast('Este navegador no permite usar la cámara. Escribe el código.'); return; }
+  try { scan.stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}}, audio:false}); }
+  catch (e){ toast('No se pudo abrir la cámara. Permite el acceso en el navegador o escribe el código.'); return; }
+  var v = $('#vid'); v.srcObject = scan.stream; try { await v.play(); } catch (e){}
+  $('#scanBox').hidden = false; $('#scanBtn').textContent = 'Cerrar cámara';
+  scan.det = null;
+  if ('BarcodeDetector' in window){ try { scan.det = new BarcodeDetector({formats:['qr_code']}); } catch (e){} }
+  scanLoop();
+}
+function stopScan(){
+  clearTimeout(scan.timer);
+  if (scan.stream){ scan.stream.getTracks().forEach(function(t){ t.stop(); }); scan.stream = null; }
+  $('#scanBox').hidden = true; $('#scanBtn').textContent = 'Escanear boleto con la cámara';
+}
+async function scanLoop(){
+  if (!scan.stream) return;
+  var v = $('#vid');
+  if (v.readyState >= 2 && v.videoWidth && !scan.busy){
+    var txt = null;
+    try {
+      if (scan.det){ var r = await scan.det.detect(v); if (r.length) txt = r[0].rawValue; }
+      else if (typeof jsQR === 'function'){
+        var w = Math.min(520, v.videoWidth), h = Math.round(w * v.videoHeight / v.videoWidth);
+        scan.cv = scan.cv || document.createElement('canvas'); scan.cv.width = w; scan.cv.height = h;
+        var cx = scan.cv.getContext('2d', {willReadFrequently:true}); cx.drawImage(v, 0, 0, w, h);
+        var im = cx.getImageData(0, 0, w, h), q = jsQR(im.data, w, h); if (q) txt = q.data;
+      }
+    } catch (e){}
+    if (txt && (txt !== scan.last || Date.now() - scan.lastAt > 4000)){
+      scan.last = txt; scan.lastAt = Date.now(); scan.busy = true;
+      var m = String(txt).trim().toUpperCase().match(/^FL26-([A-K]\d{1,2})-([A-Z0-9]{4})$/);
+      if (m) await doCheckin(m[1], m[2], true); else setCard({cls:'bad', big:'Código no reconocido', lines:['Ese QR no es un boleto de este recital.']});
+      if (navigator.vibrate) try { navigator.vibrate(m ? 80 : [60, 60, 60]); } catch (e){}
+      scan.busy = false;
+    }
+  }
+  scan.timer = setTimeout(scanLoop, 220);
+}
+
+/* ---------- eventos ---------- */
+var map = $('#map');
+map.addEventListener('click', function(e){
+  var b = e.target.closest('.seat'); if (!b || b.disabled) return;
+  var id = b.dataset.id, s = S.seats[id];
+  if (s){ if (s.token) openModal(id); else toast('Ese asiento ya está ocupado.'); return; }
+  if (!canEditHolder()) return;
+  assign(id);
+});
+function clearPreview(){ map.querySelectorAll('.pv-ok,.pv-bad').forEach(function(n){ n.classList.remove('pv-ok', 'pv-bad'); }); }
+map.addEventListener('mouseover', function(e){
+  clearPreview();
+  var b = e.target.closest('.seat.free'); if (!b || S.together < 2) return;
+  var r = b.dataset.id[0], num = parseInt(b.dataset.id.slice(1), 10), nodes = [], ok = true;
+  for (var i = 0; i < S.together; i++){
+    var s = map.querySelector('.seat[data-id="' + r + (num + i) + '"]');
+    if (!s || !s.classList.contains('free')){ ok = false; if (s && !s.disabled) nodes.push(s); } else nodes.push(s);
+  }
+  nodes.forEach(function(n){ n.classList.add(ok ? 'pv-ok' : 'pv-bad'); });
+});
+map.addEventListener('mouseleave', clearPreview);
+map.addEventListener('keydown', function(e){
+  var t = e.target.closest('.seat'); if (!t) return;
+  var dirs = {ArrowRight:[0,1], ArrowLeft:[0,-1], ArrowDown:[1,0], ArrowUp:[-1,0]}, d = dirs[e.key]; if (!d) return;
+  e.preventDefault();
+  var r = +t.dataset.r + d[0], c = +t.dataset.c + d[1];
+  while (r >= 0 && r < ROWS.length && c >= 1 && c <= COLS){
+    var nx = map.querySelector('.seat[data-r="' + r + '"][data-c="' + c + '"]');
+    if (nx && !nx.disabled){ nx.focus(); break; }
+    r += d[0]; c += d[1];
+  }
+});
+$('#proj').addEventListener('change', function(e){
+  var v = e.target.checked;
+  rpc('set_proj_free', {p_code:S.code, p_value:v}).then(refresh).catch(function(err){ toast(errText(err)); e.target.checked = !v; });
+});
+function setTab(t){ if (t === 'door' && S.me.role === 'holder') return; S.tab = t; if (t !== 'door') stopScan(); render(); }
+$('#tabSeats').onclick = function(){ setTab('seats'); };
+$('#tabDoor').onclick = function(){ setTab('door'); };
+$('#doorIn').addEventListener('input', function(){
+  var v = $('#doorIn').value.trim().toUpperCase().replace(/\s+/g, '');
+  if (!v){ setCard(null); return; }
+  if (/^FL26-[A-K]\d{1,2}-[A-Z0-9]{4}$/.test(v) || /^[A-K]\d{1,2}$/.test(v)) lookupTyped();
+});
+$('#doorIn').addEventListener('keydown', function(e){ if (e.key === 'Enter') lookupTyped(); });
+$('#scanBtn').onclick = function(){ if (scan.stream) stopScan(); else startScan(); };
+$('#mClose').onclick = closeModal;
+$('#modal').addEventListener('click', function(e){ if (e.target === $('#modal')) closeModal(); });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !$('#modal').hidden) closeModal(); });
+$('#mDl').onclick = function(){ if (S.modal) downloadOne(S.modal); };
+$('#mShare').onclick = function(){ if (shareFile) navigator.share({files:[shareFile], title:'Boleto Foro Lenin'}).catch(function(){}); };
+$('#mRel').onclick = function(){
+  var b = $('#mRel'), id = S.modal; if (!id) return;
+  if (!b.dataset.arm){ b.dataset.arm = '1'; b.textContent = 'Confirmar: liberar ' + id; relTimer = setTimeout(resetRelease, 4000); return; }
+  closeModal();
+  rpc('release_seats', {p_code:S.code, p_seats:[id]}).then(function(r){ toast(r && r.released ? 'Asiento ' + id + ' liberado.' : 'No se pudo liberar: ese boleto ya entró.'); return refresh(); }).catch(function(e){ toast(errText(e)); });
+};
+
+/* ---------- acceso ---------- */
+function showLogin(msg){
+  $('#login').hidden = false; $('#app').hidden = true;
+  var e = $('#loginErr'); e.hidden = !msg; e.textContent = msg || '';
+  if (!configured()){ e.hidden = false; e.textContent = 'Falta pegar la URL y la clave de Supabase al inicio del archivo index.html.'; }
+}
+function logout(bad){ stopScan(); store('fl26code', null); S.code = null; S.me = null; S.active = null; S.seats = {}; showLogin(bad ? 'Ese código no es válido.' : ''); }
+async function enter(code){
+  code = String(code || '').trim().toUpperCase();
+  if (!code) return;
+  S.code = code;
+  try {
+    var st = await rpc('get_state', {p_code:code});
+    if (!st){ S.code = null; store('fl26code', null); showLogin('Ese código no es válido.'); return; }
+    store('fl26code', code);
+    $('#login').hidden = true; $('#app').hidden = false;
+    S.me = st.me; S.active = S.me.holder; S.tab = S.me.role === 'door' ? 'door' : 'seats';
+    S.holders = st.holders || []; S.config = st.config || {};
+    var m = {}; (st.seats || []).forEach(function(s){ m[s.id] = s; }); S.seats = m;
+    render();
+  } catch (e){ S.code = null; showLogin(errText(e)); }
+}
+$('#loginBtn').onclick = function(){ enter($('#codeIn').value); };
+$('#codeIn').addEventListener('keydown', function(e){ if (e.key === 'Enter') enter($('#codeIn').value); });
+$('#logout').onclick = function(){ logout(false); };
+
+setInterval(function(){
+  if (S.me && document.visibilityState === 'visible' && $('#modal').hidden) refresh().catch(function(){});
+}, 6000);
+
+(function start(){
+  var hash = (location.hash || '').replace(/^#/, '');
+  if (hash){ try { history.replaceState(null, '', location.pathname + location.search); } catch (e){} }
+  if (!configured()){ showLogin(); return; }
+  var code = hash || load('fl26code');
+  if (code) enter(code); else showLogin();
+})();
+</script>
+</body>
+</html>
